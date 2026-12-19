@@ -89,7 +89,7 @@ footer p{color:var(--muted);font-size:15px;line-height:1.6;max-width:460px}
 </div>
 <p class="helper">On the post, tap <strong>Share</strong> → <strong>Copy link</strong>. Links from x.com and twitter.com both work.</p>
 <div class="error" id="error"></div>
-<div class="result" id="result"></div>
+<div class="result" id="followGate"></div><div class="result" id="result"></div><div id="unlockedList" style="margin-top:26px;max-width:680px"></div>
 </section>
 <aside class="latest" id="latest"></aside>
 </main>
@@ -109,12 +109,25 @@ function extractId(url){const m=String(url).trim().match(/(?:x\.com|twitter\.com
 function unlocked(){try{return JSON.parse(localStorage.getItem('mt-unlocked')||'[]')}catch(e){return[]}}
 function markUnlocked(id){const u=unlocked();if(!u.includes(id)){u.push(id);localStorage.setItem('mt-unlocked',JSON.stringify(u))}}
 function showResult(r){
-  $('error').style.display='none';setStep(3);
+  $('error').style.display='none';$('followGate').style.display='none';setStep(3);
   const box=$('result');box.style.display='block';
-  box.innerHTML='<span class="tag">'+r.category+' · UNLOCKED</span><h3>'+r.title+'</h3><p>'+r.description+'</p><a class="dl" href="'+r.file+'" download>Download →</a>';
+  box.innerHTML='<span class="tag">'+r.category+' · UNLOCKED</span><h3>'+r.title+'</h3><p>'+r.description+'</p><a class="dl" href="'+r.file+'" download>Download →</a><p style="margin-top:16px">Enjoying the free guides? <a href="https://x.com/themustafatalks" target="_blank" rel="noopener" style="color:#3292FA;font-weight:700">Follow @themustafatalks</a> for the next drop.</p>';
+  renderUnlocked();
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function showError(msg){$('result').style.display='none';setStep(1);const e=$('error');e.textContent=msg;e.style.display='block'}
+function renderUnlocked(){
+  const u=unlocked();const items=resources.filter(r=>u.includes(r.postId));
+  const seen=new Set();const uniq=items.filter(r=>!seen.has(r.file)&&seen.add(r.file));
+  $('unlockedList').innerHTML=uniq.length?'<label>YOUR UNLOCKED RESOURCES</label>'+uniq.map(r=>'<p style="margin:8px 0"><a href="'+r.file+'" download style="color:#3292FA;font-weight:600">'+r.title+' ↓</a></p>').join(''):'';
+}
+function showFollowGate(r){
+  $('error').style.display='none';$('result').style.display='none';setStep(2);
+  const box=$('followGate');box.style.display='block';
+  box.innerHTML='<span class="tag">STEP 02 · FOLLOW</span><h3>One small step first</h3><p>Follow @themustafatalks on X for more free guides, then tap the button below to unlock <strong>'+r.title+'</strong>.</p><a class="dl" href="https://x.com/themustafatalks" target="_blank" rel="noopener">Follow on X →</a> <button class="dl" id="followedBtn" style="border:0;cursor:pointer;margin-left:8px">I followed, unlock →</button>';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('followedBtn').addEventListener('click',()=>{localStorage.setItem('mt-followed','1');markUnlocked(r.postId);showResult(r)});
+}
+function showError(msg){$('result').style.display='none';$('followGate').style.display='none';setStep(1);const e=$('error');e.textContent=msg;e.style.display='block'}
 async function load(){
   try{resources=await (await fetch('resources.json')).json()}catch(e){resources=[]}
   if(resources.length){
@@ -122,7 +135,7 @@ async function load(){
     $('latest').innerHTML='<div class="imgwrap"><span class="badge">LATEST DROP</span><img src="files/latest-drop.jpg" alt=""></div><div><h3>The Lock Animation Playbook — <em>Create animations with AI and code.</em></h3><p>Paste its X post link to open it.</p></div>';
   }
   const u=unlocked();const last=resources.find(r=>u.includes(r.postId));
-  if(last)showResult(last);
+  renderUnlocked();
 }
 $('link').addEventListener('input',()=>setStep($('link').value.trim()?2:1));
 $('pasteBtn').addEventListener('click',async()=>{
@@ -134,7 +147,7 @@ $('goBtn').addEventListener('click',()=>{
   if(!id){showError('That does not look like an X post link. Open the post, tap Share, then Copy link, and paste it here.');return}
   const r=resources.find(x=>x.postId===id);
   if(!r){showError('No resources found for that post yet. Check the link, or follow @themustafatalks for the latest drops.');return}
-  markUnlocked(id);showResult(r);
+  if(localStorage.getItem('mt-followed')==='1'){markUnlocked(id);showResult(r)}else{showFollowGate(r)}
 });
 $('link').addEventListener('keydown',e=>{if(e.key==='Enter')$('goBtn').click()});
 load();
