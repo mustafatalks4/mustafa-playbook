@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ea">
+<title>Mustafa's Playbook - Free AI resources from my posts on X</title>
+<meta name="description" content="Free, practical AI resources from @themustafatalks: guides, prompts and workflows you can actually use.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f4f1ea;--ink:#171512;--muted:#6f6a61;--line:#d8d2c6;--accent:#1f6fd6;--card:#fffdf8}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--ink)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:9}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700}
+.avatar{width:38px;height:38px;border-radius:50%;background:#141414;color:#3292FA;display:flex;align-items:center;justify-content:center;font-family:system-ui;font-weight:800;font-size:17px}
+.xlink{border:1px solid var(--line);border-radius:6px;padding:9px 14px;text-decoration:none;font-size:15px;background:transparent;transition:.2s}
+.xlink:hover{border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:54px 22px 70px;display:grid;grid-template-columns:1.55fr .85fr;gap:56px}
+.steps{display:flex;gap:34px;margin-bottom:44px;flex-wrap:wrap}
+.step{font-size:15px;color:var(--muted);padding-top:12px;border-top:2px solid var(--line);min-width:120px;transition:.25s}
+.step b{font-family:ui-monospace,monospace;font-size:13px;margin-right:8px}
+.step.active{color:var(--ink);font-weight:600;border-top-color:var(--accent)}
+.step.active b{color:var(--accent)}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(46px,7vw,92px);line-height:1.02;letter-spacing:-1px;margin-bottom:22px}
+h1 em{color:var(--accent)}
+.sub{font-size:19px;color:#45413a;line-height:1.5;margin-bottom:46px;max-width:560px}
+label{font-family:ui-monospace,monospace;font-size:13px;letter-spacing:2px;display:block;margin-bottom:12px}
+.formrow{display:flex;gap:10px;max-width:680px}
+.inputbox{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:6px 6px 6px 16px;min-width:0}
+.inputbox:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;color:var(--ink);outline:none;font-family:ui-monospace,monospace}
+.paste{border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer;transition:.2s}
+.paste:hover{border-color:var(--ink)}
+.go{background:#171512;color:#fff;border:0;border-radius:6px;padding:0 28px;font-size:16px;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+.go:hover{background:var(--accent)}
+.helper{color:var(--muted);font-size:15px;margin-top:16px}
+.error{display:none;background:#fbeae8;border:1px solid #d99a92;color:#7c2d24;border-radius:6px;padding:16px;margin-top:20px;font-size:15px;line-height:1.55;max-width:680px}
+.result{display:none;background:var(--card);border:1.5px solid var(--accent);border-radius:8px;padding:22px;margin-top:22px;max-width:680px;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:1.5px;background:var(--accent);color:#fff;padding:5px 10px;border-radius:4px;margin-bottom:12px}
+.result h3{font-family:Georgia,serif;font-size:26px;font-weight:600;margin-bottom:8px}
+.result p{color:#45413a;line-height:1.55;margin-bottom:18px}
+.dl{display:inline-block;background:#171512;color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:6px;transition:.2s}
+.dl:hover{background:var(--accent)}
+.latest{padding-top:6px}
+.latest .imgwrap{position:relative;border-radius:6px;overflow:hidden}
+.latest img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;transition:transform .5s ease}
+.latest:hover img{transform:scale(1.03)}
+.latest .badge{position:absolute;top:14px;left:14px;background:var(--bg);font-family:ui-monospace,monospace;font-size:12px;letter-spacing:2px;padding:7px 12px;border-radius:4px}
+.latest h3{font-family:Georgia,serif;font-size:27px;font-weight:500;line-height:1.25;margin:20px 0 8px}
+.latest h3 em{color:#45413a}
+.latest p{color:var(--muted);font-size:16px}
+footer{border-top:1px solid var(--line);padding:34px 22px 44px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+footer .fb{font-family:Georgia,serif;font-size:20px;font-weight:700;margin-bottom:8px}
+footer p{color:var(--muted);font-size:15px;line-height:1.6;max-width:460px}
+@media(max-width:860px){
+ main{grid-template-columns:1fr;padding-top:34px;gap:44px}
+ .formrow{flex-direction:column}.go{padding:17px}
+ .steps{gap:16px}.step{min-width:0;flex:1}
+ .latest{display:flex;gap:18px;align-items:flex-start}
+ .latest .imgwrap{width:38%;flex:none}.latest h3{margin-top:4px;font-size:22px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#unlock">Skip to content</a>
+<header>
+<div class="brand"><span class="avatar">M</span> Mustafa's Playbook</div>
+<a class="xlink" href="https://x.com/themustafatalks" target="_blank" rel="noopener">𝕏&nbsp; @themustafatalks</a>
+</header>
+<main id="unlock">
+<section>
+<div class="steps">
+<div class="step active" id="s1"><b>01</b>Find your post</div>
+<div class="step" id="s2"><b>02</b>Follow for more</div>
+<div class="step" id="s3"><b>03</b>Get the materials</div>
+</div>
+<h1>Which post brought you <em>here?</em></h1>
+<p class="sub">Paste the link to one of my X posts to get the resources from it.</p>
+<label for="link">LINK TO THE POST</label>
+<div class="formrow">
+<div class="inputbox">
+<input id="link" type="url" inputmode="url" placeholder="https://x.com/themustafatalks/status/..." autocomplete="off">
+<button class="paste" id="pasteBtn" type="button">Paste</button>
+</div>
+<button class="go" id="goBtn" type="button">Get the resources&nbsp; →</button>
+</div>
+<p class="helper">On the post, tap <strong>Share</strong> → <strong>Copy link</strong>. Links from x.com and twitter.com both work.</p>
+<div class="error" id="error"></div>
+<div class="result" id="result"></div>
+</section>
+<aside class="latest" id="latest"></aside>
+</main>
+<footer>
+<div>
+<div class="fb">Mustafa's Playbook</div>
+<p>Free AI resources from my posts on X. <a href="https://x.com/themustafatalks" target="_blank" rel="noopener">@themustafatalks</a></p>
+</div>
+<p>No accounts and no cookies. Your browser remembers which resources you've unlocked, and nothing else.</p>
+</footer>
+<noscript><p style="padding:24px;max-width:560px">Mustafa's Playbook needs JavaScript to look up posts. You can still follow <a href="https://x.com/themustafatalks">@themustafatalks on X</a> for new resources.</p></noscript>
+<script>
+let resources=[];
+const $=id=>document.getElementById(id);
+function setStep(n){[1,2,3].forEach(i=>$('s'+i).classList.toggle('active',i===n))}
+function extractId(url){const m=String(url).trim().match(/(?:x\.com|twitter\.com)\/[^\/\s]+\/status\/(\d+)/i);return m?m[1]:null}
+function unlocked(){try{return JSON.parse(localStorage.getItem('mt-unlocked')||'[]')}catch(e){return[]}}
+function markUnlocked(id){const u=unlocked();if(!u.includes(id)){u.push(id);localStorage.setItem('mt-unlocked',JSON.stringify(u))}}
+function showResult(r){
+  $('error').style.display='none';setStep(3);
+  const box=$('result');box.style.display='block';
+  box.innerHTML='<span class="tag">'+r.category+' · UNLOCKED</span><h3>'+r.title+'</h3><p>'+r.description+'</p><a class="dl" href="'+r.file+'" download>Download →</a>';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function showError(msg){$('result').style.display='none';setStep(1);const e=$('error');e.textContent=msg;e.style.display='block'}
+async function load(){
+  try{resources=await (await fetch('resources.json')).json()}catch(e){resources=[]}
+  if(resources.length){
+    const r=resources[0];
+    $('latest').innerHTML='<div class="imgwrap"><span class="badge">LATEST DROP</span><img src="files/latest-drop.jpg" alt=""></div><div><h3>The Lock Animation Playbook — <em>Create animations with AI and code.</em></h3><p>Paste its X post link to open it.</p></div>';
+  }
+  const u=unlocked();const last=resources.find(r=>u.includes(r.postId));
+  if(last)showResult(last);
+}
+$('link').addEventListener('input',()=>setStep($('link').value.trim()?2:1));
+$('pasteBtn').addEventListener('click',async()=>{
+  try{$('link').value=await navigator.clipboard.readText();setStep(2);$('link').focus()}
+  catch(e){showError('Paste did not work in this browser. Long-press the box and tap Paste.')}
+});
+$('goBtn').addEventListener('click',()=>{
+  const id=extractId($('link').value);
+  if(!id){showError('That does not look like an X post link. Open the post, tap Share, then Copy link, and paste it here.');return}
+  const r=resources.find(x=>x.postId===id);
+  if(!r){showError('No resources found for that post yet. Check the link, or follow @themustafatalks for the latest drops.');return}
+  markUnlocked(id);showResult(r);
+});
+$('link').addEventListener('keydown',e=>{if(e.key==='Enter')$('goBtn').click()});
+load();
+</script>
+</body>
+</html>
