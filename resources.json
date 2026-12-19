@@ -2,6 +2,14 @@
  {
   "category": "PDF",
   "description": "Full Claude + Blender playbook with setup, topic and fix prompts.",
+  "file": "files/helicopter-animation-guide.pdf",
+  "postId": "2134302752289300525",
+  "title": "3D Helicopter Animation Guide",
+  "thumb": "files/helicopter-thumb.jpg"
+ },
+ {
+  "category": "PDF",
+  "description": "Full Claude + Blender playbook with setup, topic and fix prompts.",
   "file": "files/lock-animation-guide.pdf",
   "postId": "2134205430914048094",
   "title": "3D Lock Animation Guide",
