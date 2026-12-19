@@ -501,5 +501,6 @@ function setTheme(t){document.documentElement.setAttribute("data-theme",t);theme
 setTheme(localStorage.getItem("mustafa-theme")||(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
 themeToggle.addEventListener("click",()=>{setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")});
 </script>
+<script>fetch('https://api.countapi.xyz/hit/themustafatalkss-playbook/visits').catch(()=>{})</script>
 </body>
 </html>
