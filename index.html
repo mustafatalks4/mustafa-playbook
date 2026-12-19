@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B0E14">
+<meta name="theme-color" content="#101113">
 <title>Mustafa's Playbook - Free AI resources from my posts on X</title>
 <meta name="description" content="Free, practical AI resources from @themustafatalks: guides, prompts and workflows you can actually use.">
 <style>*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0B0E14;--ink:#EDEFF3;--muted:#9AA3AF;--line:#2F333A;--accent:#3292FA;--blue:#3292FA;--card:#141414}
+:root{--bg:#101113;--ink:#EDEFF3;--muted:#9AA3AF;--line:#2F333A;--accent:#EDEFF3;--blue:#EDEFF3;--card:#17181a}
 body{overflow-x:hidden;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--ink)}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#101828;color:#fff;padding:8px 14px;border-radius:8px;z-index:9}
@@ -17,12 +17,12 @@ header{position:sticky;top:0;background:rgba(11,14,20,.92);backdrop-filter:blur(
 .xlink{white-space:nowrap;flex:none;background:#101828;color:#fff;border-radius:999px;padding:11px 18px;text-decoration:none;font-size:15px;font-weight:600;transition:.2s}
 .xlink:hover{background:var(--accent)}
 main{max-width:1180px;margin:0 auto;padding:26px 22px 48px;display:grid;grid-template-columns:1.5fr .85fr;gap:34px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 30px;box-shadow:0 18px 45px rgba(16,24,40,.08)}
+.panel{background:var(--card);border:1px solid #2F333A;border-radius:24px;padding:26px 30px;box-shadow:0 18px 45px rgba(16,24,40,.08)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
 .step{background:#101113;border:1px solid #2F333A;border-radius:14px;padding:11px 14px;font-size:15px;color:var(--muted);transition:.25s}
 .step b{display:inline;color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;margin-right:7px}
-.step.active{background:#3292FA;color:#fff;border-color:#3292FA}
-.step.active b{color:#fff}
+.step.active{background:#EDEFF3;color:#101113;border-color:#EDEFF3}
+.step.active b{color:#101113}
 h1{font-family:'Montserrat',sans-serif;font-size:clamp(34px,4.4vw,52px);line-height:1.08;letter-spacing:-1px;margin-bottom:10px}
 h1 em{color:var(--accent);font-style:normal}
 .sub{font-size:16px;color:var(--muted);line-height:1.5;margin-bottom:18px;max-width:560px}
@@ -33,7 +33,7 @@ label{font-size:13px;font-weight:800;letter-spacing:1.6px;display:block;margin-b
 input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;color:var(--ink);outline:none}
 .paste{border:1px solid var(--line);background:#2F333A;color:#EDEFF3;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer}
 .paste:hover{border-color:var(--accent);color:var(--accent)}
-.go{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:0 26px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 10px 24px rgba(31,127,224,.28);transition:.2s}
+.go{background:var(--accent);color:#101113;border:0;border-radius:14px;padding:0 26px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 10px 24px rgba(31,127,224,.28);transition:.2s}
 .go:hover{background:#101828}
 .helper{color:var(--muted);font-size:15px;margin-top:16px}
 .error{display:none;background:#fff1f3;border:1px solid #fecdd3;color:#9f1239;border-radius:14px;padding:16px;margin-top:20px;font-size:15px;line-height:1.55}
@@ -42,9 +42,9 @@ input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;color:va
 .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.2px;background:var(--accent);color:#fff;padding:6px 11px;border-radius:999px;margin-bottom:12px}
 .result h3{font-size:26px;margin-bottom:8px}
 .result p{color:#9AA3AF;line-height:1.55;margin-bottom:18px}
-.dl{display:inline-block;background:#3292FA;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:12px;transition:.2s}
+.dl{display:inline-block;background:#EDEFF3;color:#101113;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:12px;transition:.2s}
 .dl:hover{background:#101828}
-.latest{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 18px 45px rgba(16,24,40,.08)}
+.latest{background:var(--card);border:1px solid #2F333A;border-radius:24px;padding:18px;box-shadow:0 18px 45px rgba(16,24,40,.08)}
 .latest .imgwrap{position:relative;border-radius:18px;overflow:hidden}
 .latest img{width:100%;display:block;aspect-ratio:4/4.4;object-fit:cover;transition:transform .5s ease}
 .latest:hover img{transform:scale(1.03)}
@@ -52,7 +52,7 @@ input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;color:va
 .latest h3{font-size:26px;line-height:1.25;margin:20px 4px 8px}
 .latest h3 em{color:var(--accent);font-style:normal}
 .latest p{color:var(--muted);font-size:16px;margin:0 4px 6px}
-footer{border-top:1px solid var(--line);background:#0B0E14;padding:32px 22px 42px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);background:#101113;padding:32px 22px 42px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer .fb{font-size:20px;font-weight:800;margin-bottom:8px}
 footer p{color:var(--muted);font-size:15px;line-height:1.6;max-width:460px}
 @media(max-width:560px){
@@ -73,26 +73,26 @@ footer p{color:var(--muted);font-size:15px;line-height:1.6;max-width:460px}
  .steps{gap:8px}.step{padding:13px 10px;font-size:14px}
  .brand img{height:38px}
 }
-.go:active,.dl:active,.paste:active{transform:scale(.98)} .drop:hover{border-color:#3292FA} details summary{list-style:none} details summary::-webkit-details-marker{display:none}
+.go:active,.dl:active,.paste:active{transform:scale(.98)} .drop:hover{border-color:#EDEFF3} details summary{list-style:none} details summary::-webkit-details-marker{display:none}
 </style>
 <style>
 .hero-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .stat{background:#101113;border:1px solid #2F333A;color:#fff;border-radius:16px;padding:16px;text-align:center}
-.stat b{display:block;font-size:22px;color:#3292FA}
+.stat b{display:block;font-size:22px;color:#EDEFF3}
 .stat span{font-size:13px;color:#EDEFF3}
 .drops{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
 .drop{border:1px solid #2F333A;border-radius:18px;padding:20px;background:#101113;transition:.25s}
-.drop:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(16,24,40,.12);border-color:#3292FA}
+.drop:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(16,24,40,.12);border-color:#EDEFF3}
 .drop h4{font-size:18px;margin:10px 0 6px}
 .drop p{color:#9AA3AF;font-size:14px;line-height:1.55}
 .about{display:flex;gap:18px;align-items:center;margin-top:26px;background:#101113;border:1px solid #2F333A;border-radius:18px;padding:20px}
-.about img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #3292FA;flex:none}
+.about img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #EDEFF3;flex:none}
 @media(max-width:560px){.hero-strip{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px 6px}.stat b{font-size:17px}.about{flex-direction:column;text-align:center}}
 </style></head>
 <body>
 <a class="skip" href="#unlock">Skip to content</a>
 <header>
-<div class="brand"><img src="files/mustafa.png" alt="Mustafa" style="height:48px;width:48px;border-radius:50%;object-fit:cover;border:2px solid #3292FA"><div style="line-height:1.1"><div style="font-weight:800;font-size:18px">Mustafa's Playbook</div><div style="color:#9AA3AF;font-size:13px">Free AI guides &amp; prompts</div></div></div>
+<div class="brand"><img src="files/mustafa.png" alt="Mustafa" style="height:48px;width:48px;border-radius:50%;object-fit:cover;border:2px solid #EDEFF3"><div style="line-height:1.1"><div style="font-weight:800;font-size:18px">Mustafa's Playbook</div><div style="color:#9AA3AF;font-size:13px">Free AI guides &amp; prompts</div></div></div>
 <a class="xlink" href="https://x.com/themustafatalks" target="_blank" rel="noopener">𝕏&nbsp; @themustafatalks</a>
 </header>
 <main id="unlock">
@@ -102,7 +102,7 @@ footer p{color:var(--muted);font-size:15px;line-height:1.6;max-width:460px}
 <div class="step" id="s2"><b>02</b>Follow for more</div>
 <div class="step" id="s3"><b>03</b>Get the materials</div>
 </div>
-<span class="tag" style="background:#0E1F36;color:#3292FA">● RESOURCE VAULT · FREE PDFs &amp; PROMPTS</span><h1>Paste the X post. Unlock the <em>vault.</em></h1>
+<span class="tag" style="background:#17181a;color:#EDEFF3;border:1px solid #2F333A">● RESOURCE VAULT · FREE PDFs &amp; PROMPTS</span><h1>Paste the X post. Unlock the <em>vault.</em></h1>
 <p class="sub">Free AI workflows, prompt packs, and PDF guides from Mustafa Talks.</p>
 <label for="link">LINK TO THE POST</label>
 <div class="formrow">
@@ -153,14 +153,14 @@ function markUnlocked(id){const u=unlocked();if(!u.includes(id)){u.push(id);loca
 function showResult(r){
   $('error').style.display='none';$('followGate').style.display='none';setStep(3);
   const box=$('result');box.style.display='block';
-  box.innerHTML='<span class="tag">'+r.category+' · UNLOCKED</span><h3>'+r.title+'</h3><p>'+r.description+'</p><a class="dl" href="'+r.file+'" download>Download →</a><p style="margin-top:16px">Enjoying the free guides? <a href="https://x.com/themustafatalks" target="_blank" rel="noopener" style="color:#3292FA;font-weight:700">Follow @themustafatalks</a> for the next drop.</p>';
+  box.innerHTML='<span class="tag">'+r.category+' · UNLOCKED</span><h3>'+r.title+'</h3><p>'+r.description+'</p><a class="dl" href="'+r.file+'" download>Download →</a><p style="margin-top:16px">Enjoying the free guides? <a href="https://x.com/themustafatalks" target="_blank" rel="noopener" style="color:#EDEFF3;font-weight:700">Follow @themustafatalks</a> for the next drop.</p>';
   renderUnlocked();
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function renderUnlocked(){
   const u=unlocked();const items=resources.filter(r=>u.includes(r.postId));
   const seen=new Set();const uniq=items.filter(r=>!seen.has(r.file)&&seen.add(r.file));
-  $('unlockedList').innerHTML=uniq.length?'<label>YOUR UNLOCKED RESOURCES</label>'+uniq.map(r=>'<p style="margin:8px 0"><a href="'+r.file+'" download style="color:#3292FA;font-weight:600">'+r.title+' ↓</a></p>').join(''):'';
+  $('unlockedList').innerHTML=uniq.length?'<label>YOUR UNLOCKED RESOURCES</label>'+uniq.map(r=>'<p style="margin:8px 0"><a href="'+r.file+'" download style="color:#EDEFF3;font-weight:600">'+r.title+' ↓</a></p>').join(''):'';
 }
 function showFollowGate(r){
   $('error').style.display='none';$('result').style.display='none';setStep(2);
