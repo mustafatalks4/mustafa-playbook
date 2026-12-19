@@ -1,219 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101113">
-<title>Mustafa's Playbook - Free AI resources from my posts on X</title>
-<meta name="description" content="Free, practical AI resources from @themustafatalks: guides, prompts and workflows you can actually use.">
-<style>*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#101113;--ink:#EDEFF3;--muted:#9AA3AF;--line:#2F333A;--accent:#EDEFF3;--blue:#EDEFF3;--card:#17181a}
-body{overflow-x:hidden;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-a{color:var(--ink)}
-.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#101828;color:#fff;padding:8px 14px;border-radius:8px;z-index:9}
-header{position:sticky;top:0;background:rgba(11,14,20,.92);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-bottom:1px solid var(--line);z-index:5}
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{height:46px;display:block}
-.xlink{white-space:nowrap;flex:none;background:#101828;color:#fff;border-radius:999px;padding:11px 18px;text-decoration:none;font-size:15px;font-weight:600;transition:.2s}
-.xlink:hover{background:var(--accent)}
-main{max-width:1180px;margin:0 auto;padding:26px 22px 48px;display:grid;grid-template-columns:1.5fr .85fr;gap:34px;align-items:start}
-.panel{background:var(--card);border:1px solid #2F333A;border-radius:24px;padding:26px 30px;box-shadow:0 18px 45px rgba(16,24,40,.08)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
-.step{background:#101113;border:1px solid #2F333A;border-radius:14px;padding:11px 14px;font-size:15px;color:var(--muted);transition:.25s}
-.step b{display:inline;color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;margin-right:7px}
-.step.active{background:#EDEFF3;color:#101113;border-color:#EDEFF3}
-.step.active b{color:#101113}
-h1{font-family:'Montserrat',sans-serif;font-size:clamp(34px,4.4vw,52px);line-height:1.08;letter-spacing:-1px;margin-bottom:10px}
-h1 em{color:var(--accent);font-style:normal}
-.sub{font-size:16px;color:var(--muted);line-height:1.5;margin-bottom:18px;max-width:560px}
-label{font-size:13px;font-weight:800;letter-spacing:1.6px;display:block;margin-bottom:10px;color:#EDEFF3}
-.formrow{display:flex;gap:10px}
-.inputbox{flex:1;display:flex;align-items:center;gap:8px;background:#11161F;border:1.5px solid #334155;border-radius:14px;padding:8px 8px 8px 16px;min-width:0;transition:.2s}
-.inputbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(50,146,250,.18)}
-input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;color:var(--ink);outline:none}
-.paste{border:1px solid var(--line);background:#2F333A;color:#EDEFF3;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer}
-.paste:hover{border-color:var(--accent);color:var(--accent)}
-.go{background:#EDEFF3;color:#101113;border:0;border-radius:14px;padding:0 26px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 10px 24px rgba(31,127,224,.28);transition:.2s}
-.go:hover{background:#101828}
-.helper{color:var(--muted);font-size:15px;margin-top:16px}
-.error{display:none;background:#fff1f3;border:1px solid #fecdd3;color:#9f1239;border-radius:14px;padding:16px;margin-top:20px;font-size:15px;line-height:1.55}
-.result{display:none;background:#101113;border:1.5px solid #EDEFF3;border-radius:18px;padding:24px;margin-top:22px;animation:pop .35s ease;color:#EDEFF3}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.2px;background:var(--accent);color:#101113;padding:6px 11px;border-radius:999px;margin-bottom:12px}
-.result h3{font-size:26px;margin-bottom:8px}
-.result p{color:#9AA3AF;line-height:1.55;margin-bottom:18px}
-.dl{display:inline-block;background:#EDEFF3;color:#101113;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:12px;transition:.2s}
-.dl:hover{background:#101828}
-.latest{background:var(--card);border:1px solid #2F333A;border-radius:24px;padding:18px;box-shadow:0 18px 45px rgba(16,24,40,.08)}
-.latest .imgwrap{position:relative;border-radius:18px;overflow:hidden}
-.latest img{width:100%;display:block;aspect-ratio:4/4.4;object-fit:cover;transition:transform .5s ease}
-.latest:hover img{transform:scale(1.03)}
-.latest .badge{position:absolute;top:14px;left:14px;background:#101828;color:#fff;font-size:12px;font-weight:800;letter-spacing:1.6px;padding:8px 12px;border-radius:999px}
-.latest h3{font-size:26px;line-height:1.25;margin:20px 4px 8px}
-.latest h3 em{color:var(--accent);font-style:normal}
-.latest p{color:var(--muted);font-size:16px;margin:0 4px 6px}
-footer{border-top:1px solid var(--line);background:#101113;padding:32px 22px 42px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
-footer .fb{font-size:20px;font-weight:800;margin-bottom:8px}
-footer p{color:var(--muted);font-size:15px;line-height:1.6;max-width:460px}
-@media(max-width:560px){
- header{padding:10px 14px;gap:8px}
- .xlink{padding:9px 12px;font-size:13px}
- .brand{gap:9px;min-width:0}
- .brand img{height:42px!important;width:42px!important}
- main{padding:22px 14px 44px}
- .panel{padding:22px 18px;border-radius:20px}
- h1{font-family:'Montserrat',sans-serif;font-size:38px}
- .latest{padding:14px;border-radius:20px}
- footer{padding:26px 16px 36px}
-}
-@media(max-width:860px){
- main{grid-template-columns:minmax(0,1fr);padding-top:26px}main>*{min-width:0}
- .panel{padding:24px 20px}
- .formrow{flex-direction:column}.go{padding:17px}
- .steps{gap:8px}.step{padding:13px 10px;font-size:14px}
- .brand img{height:38px}
-}
-.go:active,.dl:active,.paste:active{transform:scale(.98)} .drop:hover{border-color:#EDEFF3} details summary{list-style:none} details summary::-webkit-details-marker{display:none}
-
-.spin{width:44px;height:44px;border:4px solid #2F333A;border-top-color:#EDEFF3;border-radius:50%;margin:14px auto;animation:sp 0.8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.bar{height:8px;background:#2F333A;border-radius:99px;overflow:hidden;margin:14px 0}
-.bar i{display:block;height:100%;background:#3292FA;width:0;transition:width .25s linear}
-.lockico{font-size:40px;text-align:center;margin:8px 0}
-</style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#000000" />
+<title>Mustafa's Playbook — Free AI Guides & Prompts</title>
 <style>
-.hero-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-.stat{background:#101113;border:1px solid #2F333A;color:#fff;border-radius:16px;padding:16px;text-align:center}
-.stat b{display:block;font-size:22px;color:#EDEFF3}
-.stat span{font-size:13px;color:#EDEFF3}
-.drops{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
-.drop{border:1px solid #2F333A;border-radius:18px;padding:20px;background:#101113;transition:.25s}
-.drop:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(16,24,40,.12);border-color:#EDEFF3}
-.drop h4{font-size:18px;margin:10px 0 6px}
-.drop p{color:#9AA3AF;font-size:14px;line-height:1.55}
-.about{display:flex;gap:18px;align-items:center;margin-top:26px;background:#101113;border:1px solid #2F333A;border-radius:18px;padding:20px}
-.about img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #EDEFF3;flex:none}
-@media(max-width:560px){.hero-strip{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px 6px}.stat b{font-size:17px}.about{flex-direction:column;text-align:center}}
+:root{
+  --bg:#000000;--card:#16181C;--card-hover:#1D1F23;--border:#2F3336;
+  --text:#E7E9EA;--muted:#71767B;--blue:#1D9BF0;--blue-hover:#1A8CD8;
+  --green:#00BA7C;--red:#F4212E;--radius:18px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+.container{width:min(100% - 36px,1040px);margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;background:#252a30;border:1px solid #3b4148;color:#fff;font-weight:800;font-size:18px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.brand-copy{min-width:0}
+.brand-name{font-weight:800;font-size:17px;letter-spacing:-.35px;white-space:nowrap}
+.brand-sub{font-size:12px;color:var(--muted)}
+.pill-link,.btn{border:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:750;transition:background .18s,transform .18s,opacity .18s}
+.pill-link{background:var(--blue);color:#fff;padding:11px 17px;font-size:13px;white-space:nowrap}
+.pill-link:hover,.btn-primary:hover{background:var(--blue-hover);transform:translateY(-1px)}
+.pill-link:active,.btn:active{transform:scale(.98)}
+main{padding-bottom:54px}
+.steps{display:flex;align-items:center;justify-content:center;gap:12px;margin:25px auto 34px;max-width:700px}
+.step{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;font-weight:650;white-space:nowrap}
+.step-num{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#252a30;color:#aab0b6;font-size:12px;font-weight:800}
+.step.active{color:var(--text)}
+.step.active .step-num{background:var(--blue);color:#fff}
+.step-line{height:1px;background:var(--border);width:clamp(18px,7vw,70px)}
+.hero{text-align:center;max-width:760px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:#101214;padding:7px 13px;border-radius:999px;color:#cfd3d7;font-size:11px;font-weight:800;letter-spacing:.35px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(29,155,240,.12)}
+h1{font-size:clamp(36px,6.3vw,66px);line-height:1.04;letter-spacing:-2.7px;margin:20px 0 13px;font-weight:850}
+h1 span{color:var(--blue)}
+.hero-copy{font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:590px;margin:0 auto}
+.unlock-wrap{max-width:720px;margin:27px auto 0;padding:1px;border-radius:22px;position:relative;isolation:isolate;overflow:hidden}
+.unlock-wrap:before{content:"";position:absolute;z-index:-2;inset:-150%;background:conic-gradient(from 0deg,transparent 0 65%,var(--blue) 72%,#76c8ff 75%,transparent 82%);animation:orbit 5s linear infinite}
+.unlock-wrap:after{content:"";position:absolute;z-index:-1;inset:1.5px;border-radius:21px;background:var(--card)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.unlock-card{position:relative;padding:23px 24px 22px;border-radius:21px;background:transparent}
+.field-label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.45px;margin-bottom:12px}
+.field-row{display:flex;align-items:center;background:#0d0f12;border:1px solid #3a3f45;border-radius:999px;padding:5px 6px 5px 17px;gap:8px}
+.field-row:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,155,240,.13)}
+.field-row input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);padding:10px 0;font-size:14px}
+.field-row input::placeholder{color:#717982}
+.paste-btn{border:1px solid #3a3f45;background:#24282d;color:var(--text);border-radius:999px;padding:9px 15px;font-weight:700;font-size:13px;white-space:nowrap}
+.paste-btn:hover{background:#30353b}
+.btn{padding:14px 22px;font-size:15px}
+.btn-primary{background:var(--blue);color:#fff}
+.unlock-btn{width:100%;margin-top:13px;font-size:17px;min-height:52px}
+.btn-outline{background:transparent;color:var(--text);border:1px solid #58616a}
+.btn-outline:hover{background:#15191d}
+.helper{display:flex;align-items:flex-start;justify-content:center;gap:8px;color:var(--muted);font-size:12px;margin:12px auto 0}
+.helper strong{color:var(--blue);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:28px auto 45px}
+.stat{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--border);border-radius:15px;padding:16px}
+.stat-icon{width:37px;height:37px;display:grid;place-items:center;background:rgba(29,155,240,.12);color:var(--blue);border-radius:11px;font-size:20px;flex:none}
+.stat strong{display:block;font-size:19px;line-height:1.2}
+.stat span{color:var(--muted);font-size:12px}
+.content-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.section-heading h2,.about h2,.faq h2{font-size:19px;letter-spacing:-.4px;margin:0;font-weight:800}
+.text-link{font-size:13px;color:var(--blue);font-weight:700}
+.drop-card{display:grid;grid-template-columns:128px 1fr;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:17px;padding:10px;transition:border-color .2s,background .2s}
+.drop-card:hover,.guide:hover{border-color:#4a5158;background:var(--card-hover)}
+.drop-art{min-height:130px;border-radius:12px;background:#07090b;border:1px solid #26313a;display:grid;place-items:center;position:relative;overflow:hidden}
+.drop-art:before{content:"";position:absolute;width:180px;height:65px;border:2px solid var(--blue);border-color:var(--blue) transparent transparent transparent;border-radius:50%;transform:rotate(-20deg);top:8px;left:-20px;box-shadow:0 -5px 20px rgba(29,155,240,.25)}
+.x-mark{font-size:54px;font-weight:300;color:#fff;z-index:1}
+.drop-copy{align-self:center}
+.drop-copy h3{font-size:16px;margin:0 0 6px;line-height:1.25}
+.drop-copy p{font-size:12px;color:var(--muted);margin:0 0 10px}
+.tag{display:inline-flex;padding:4px 9px;border-radius:999px;background:#252a30;color:#c8cdd2;font-size:10px;font-weight:700}
+.guide-list{display:grid;gap:8px}
+.guide{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px;transition:.2s;cursor:pointer}
+.guide-icon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(29,155,240,.12);color:var(--blue);font-size:16px}
+.guide-name{font-weight:700;font-size:13px;flex:1}
+.guide-arrow{color:#9aa1a8}
+.guide.disabled{opacity:.55;cursor:not-allowed}
+.about,.faq{margin-top:37px;padding-top:25px;border-top:1px solid #202327}
+.about-row{display:flex;align-items:center;gap:15px;margin-top:15px}
+.about-avatar{width:64px;height:64px;font-size:23px}
+.about-copy{flex:1}
+.about-copy strong{font-size:15px}
+.verified{color:var(--blue);font-size:13px}
+.about-copy p{font-size:12px;color:var(--muted);margin:3px 0}
+.about-follow{padding:10px 19px}
+.faq-list{display:grid;gap:7px;margin-top:15px}
+.faq-item{border:1px solid var(--border);border-radius:11px;background:var(--card);overflow:hidden}
+.faq-question{width:100%;background:none;border:0;color:var(--text);display:flex;justify-content:space-between;align-items:center;text-align:left;padding:13px 15px;font-weight:700;font-size:13px}
+.faq-answer{display:none;color:var(--muted);font-size:12px;padding:0 15px 14px;max-width:780px}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-plus{transform:rotate(45deg)}
+.faq-plus{font-size:20px;color:var(--muted);transition:transform .2s}
+footer{border-top:1px solid var(--border);padding:20px 0;color:var(--muted);font-size:11px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:750}
+.footer-x{font-size:24px}
+.state-panel{display:none;max-width:720px;margin:27px auto 0;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px 24px;text-align:center;animation:appear .3s ease}
+.state-panel.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.state-icon{font-size:47px;line-height:1.2;margin-bottom:13px}
+.spinner{width:54px;height:54px;border:5px solid #30363d;border-top-color:var(--blue);border-right-color:var(--blue);border-radius:50%;margin:3px auto 18px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.state-panel h2{font-size:23px;margin:0 0 6px;letter-spacing:-.6px}
+.state-panel p{color:var(--muted);font-size:13px;margin:0 auto 18px;max-width:440px}
+.progress{height:7px;border-radius:999px;background:#30363d;overflow:hidden;max-width:360px;margin:18px auto 9px}
+.progress-fill{height:100%;width:0;background:var(--blue);border-radius:inherit;transition:width .3s}
+.countdown{font-size:12px;color:var(--muted)}
+.success-mark{color:var(--green);font-size:54px;margin-bottom:10px}
+.error-panel{border-color:rgba(244,33,46,.35);background:linear-gradient(180deg,rgba(244,33,46,.07),var(--card) 70%)}
+.error-panel .state-icon{color:var(--red)}
+.state-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.notice{font-size:11px;color:var(--muted);margin-top:13px}
+.hidden{display:none!important}
+@media(max-width:720px){
+ .container{width:min(100% - 28px,600px)}
+ .header-inner{min-height:67px}
+ .avatar{width:40px;height:40px}
+ .brand-name{font-size:15px}
+ .brand-sub{font-size:11px}
+ .pill-link{padding:10px 12px;font-size:11px}
+ .steps{gap:7px;margin:19px auto 27px}
+ .step{gap:6px;font-size:10px}
+ .step-num{width:25px;height:25px;font-size:10px}
+ .step-line{width:clamp(8px,3vw,22px)}
+ h1{letter-spacing:-1.7px}
+ .unlock-card{padding:18px 15px}
+ .stats{gap:8px;margin:23px auto 35px}
+ .stat{padding:12px 9px;gap:8px;display:block;text-align:center}
+ .stat-icon{margin:0 auto 8px;width:32px;height:32px}
+ .stat strong{font-size:16px}
+ .stat span{font-size:10px}
+ .content-grid{grid-template-columns:1fr;gap:25px}
+ .drop-card{grid-template-columns:105px 1fr}
+ .drop-art{min-height:118px}
+ .about-row{flex-wrap:wrap}
+ .about-follow{margin-left:79px}
+}
+@media(max-width:390px){
+ .container{width:calc(100% - 22px)}
+ .brand{gap:8px}
+ .brand-name{font-size:13px}
+ .brand-sub{font-size:10px}
+ .pill-link{font-size:10px;padding:9px 10px}
+ .step{font-size:9px}
+ .step-num{width:23px;height:23px}
+ .step-line{width:8px}
+ .field-row{padding-left:12px}
+ .field-row input{font-size:12px}
+ .paste-btn{padding:8px 10px;font-size:11px}
+ .helper{font-size:11px}
+}
 
-.spin{width:44px;height:44px;border:4px solid #2F333A;border-top-color:#EDEFF3;border-radius:50%;margin:14px auto;animation:sp 0.8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.bar{height:8px;background:#2F333A;border-radius:99px;overflow:hidden;margin:14px 0}
-.bar i{display:block;height:100%;background:#3292FA;width:0;transition:width .25s linear}
-.lockico{font-size:40px;text-align:center;margin:8px 0}
-</style></head>
+.post-preview{display:flex;gap:14px;align-items:center;text-align:left;background:#0d0f12;border:1px solid var(--border);border-radius:16px;padding:12px;margin:0 auto 20px;max-width:460px;animation:appear .35s ease}
+.post-preview img{width:84px;height:84px;object-fit:cover;border-radius:12px;flex:none}
+.post-preview .pp-tag{font-size:10px;font-weight:800;letter-spacing:.6px;color:var(--blue)}
+.post-preview h3{margin:3px 0;font-size:16px;line-height:1.25}
+.post-preview p{margin:0;font-size:12px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
 <body>
-<a class="skip" href="#unlock">Skip to content</a>
-<header>
-<div class="brand"><img src="files/mustafa.png" alt="Mustafa" style="height:48px;width:48px;border-radius:50%;object-fit:cover;border:2px solid #EDEFF3"><div style="line-height:1.1"><div style="font-weight:800;font-size:18px">Mustafa's Playbook</div><div style="color:#9AA3AF;font-size:13px">Free AI guides &amp; prompts</div></div></div>
-<a class="xlink" href="https://x.com/themustafatalks" target="_blank" rel="noopener">𝕏&nbsp; @themustafatalks</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#" aria-label="Mustafa's Playbook home">
+      <div class="avatar" id="headerAvatar"><img src="files/twitter-avatar.jpg" alt="Mustafa Talks"></div>
+      <div class="brand-copy">
+        <div class="brand-name">Mustafa's Playbook</div>
+        <div class="brand-sub">Free AI guides &amp; prompts</div>
+      </div>
+    </a>
+    <a class="pill-link" href="https://x.com/themustafatalks" target="_blank" rel="noopener">𝕏&nbsp; @themustafatalks</a>
+  </div>
 </header>
-<main id="unlock">
-<section class="panel">
-<div class="steps">
-<div class="step active" id="s1"><b>01</b>Find your post</div>
-<div class="step" id="s2"><b>02</b>Follow for more</div>
-<div class="step" id="s3"><b>03</b>Get the materials</div>
-</div>
-<span class="tag" style="background:#17181a;color:#EDEFF3;border:1px solid #2F333A">● RESOURCE VAULT · FREE PDFs &amp; PROMPTS</span><h1>Paste the X post. Unlock the <em>vault.</em></h1>
-<p class="sub">Free AI workflows, prompt packs, and PDF guides from Mustafa Talks.</p>
-<label for="link">LINK TO THE POST</label>
-<div class="formrow">
-<div class="inputbox">
-<input id="link" type="url" inputmode="url" placeholder="https://x.com/themustafatalks/status/..." autocomplete="off">
-<button class="paste" id="pasteBtn" type="button">Paste</button>
-</div>
-<button class="go" id="goBtn" type="button">Unlock&nbsp; →</button>
-</div>
-<p class="helper">On the post, tap <strong>Share</strong> → <strong>Copy link</strong>. Links from x.com and twitter.com both work.</p><div class="hero-strip"><div class="stat"><b>FREE</b><span>Guides &amp; prompts</span></div><div class="stat"><b>$0</b><span>Video credits</span></div><div class="stat"><b>DAILY</b><span>New drops</span></div></div>
-<div class="error" id="error"></div>
-<div class="result" id="followGate"></div><div class="result" id="result"></div><div id="unlockedList" style="margin-top:26px;max-width:680px"></div>
-</section>
-<aside class="latest" id="latest"></aside>
+
+<main class="container">
+  <nav class="steps" aria-label="Unlock steps">
+    <div class="step active" id="step1"><span class="step-num">01</span>Find your post</div>
+    <span class="step-line"></span>
+    <div class="step" id="step2"><span class="step-num">02</span>Follow for more</div>
+    <span class="step-line"></span>
+    <div class="step" id="step3"><span class="step-num">03</span>Get the materials</div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="eyebrow"><span class="dot"></span> RESOURCE VAULT · FREE PDFs &amp; PROMPTS</div>
+    <h1>Paste the X post.<br><span>Unlock the vault.</span></h1>
+    <p class="hero-copy">Free AI workflows, prompt packs, and PDF guides from Mustafa Talks.</p>
+  </section>
+
+  <section class="unlock-wrap" id="unlockWrap" aria-label="Unlock a resource">
+    <div class="unlock-card">
+      <label class="field-label" for="postUrl">↗ &nbsp; LINK TO THE POST</label>
+      <div class="field-row">
+        <input id="postUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://x.com/username/status/123..." aria-label="X post URL">
+        <button class="paste-btn" id="pasteBtn" type="button">▢ &nbsp; Paste</button>
+      </div>
+      <button class="btn btn-primary unlock-btn" id="unlockBtn" type="button">Unlock <span aria-hidden="true">→</span></button>
+      <div class="notice" id="inputNotice" role="status"></div>
+    </div>
+  </section>
+  <p class="helper" id="helper">ⓘ <span>On the post, tap <strong>Share → Copy link.</strong> Links from x.com and twitter.com both work.</span></p>
+
+  <!-- PROCESSING STATE -->
+  <section class="state-panel" id="processingState" aria-live="polite">
+    <div class="post-preview"><img class="pp-img" src="files/latest-drop.jpg" alt=""><div><div class="pp-tag">YOUR POST</div><h3 class="pp-title">3D Lock Animation Guide</h3><p class="pp-desc">PDF Guide · Free</p></div></div><div class="spinner"></div>
+    <h2>Processing...</h2>
+    <p>Fetching your post</p>
+    <div class="notice" id="processingStatus">Please wait a moment.</div>
+  </section>
+
+  <!-- FOLLOW GATE STATE -->
+  <section class="state-panel" id="followState" aria-live="polite">
+    <div class="post-preview"><img class="pp-img" src="files/latest-drop.jpg" alt=""><div><div class="pp-tag">YOUR POST</div><h3 class="pp-title">3D Lock Animation Guide</h3><p class="pp-desc">PDF Guide · Free</p></div></div><div class="state-icon">🔒</div>
+    <h2>One small step first</h2>
+    <p>Follow Mustafa Talks on X to unlock this resource.</p>
+    <a class="btn btn-primary" href="https://x.com/themustafatalks" target="_blank" rel="noopener" id="followLink">𝕏 &nbsp; Follow on X</a>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="countdown" id="countdown">Checking follow... · 6 seconds left</div>
+    
+    
+  </section>
+
+  <!-- SUCCESS STATE -->
+  <section class="state-panel" id="successState" aria-live="polite">
+    <div class="post-preview"><img class="pp-img" src="files/latest-drop.jpg" alt=""><div><div class="pp-tag">YOUR POST</div><h3 class="pp-title">3D Lock Animation Guide</h3><p class="pp-desc">PDF Guide · Free</p></div></div><div class="success-mark">✓</div>
+    <h2>🎉 Congratulations — Unlocked</h2>
+    <p id="successTitle">3D Lock Animation Guide</p>
+    <a class="btn btn-primary" id="downloadBtn" href="#" download>↓ &nbsp; Download your guide</a>
+    <div class="notice">Your free guide is ready.</div>
+    <div class="state-actions"><button class="btn btn-outline resetBtn" type="button">Back to resource vault</button></div>
+  </section>
+
+  <!-- ERROR STATE -->
+  <section class="state-panel error-panel" id="errorState" aria-live="polite">
+    <div class="state-icon">ⓘ</div>
+    <h2>No resources found for that post yet</h2>
+    <p>This post may not have any free resources available right now. Try another post.</p>
+    <button class="btn btn-outline resetBtn" type="button">Try another post</button>
+  </section>
+
+  <section class="stats" aria-label="Resource vault benefits">
+    <div class="stat"><div class="stat-icon">♧</div><div><strong>FREE</strong><span>Guides &amp; prompts</span></div></div>
+    <div class="stat"><div class="stat-icon">▶</div><div><strong>$0</strong><span>Video credits</span></div></div>
+    <div class="stat"><div class="stat-icon">ϟ</div><div><strong>DAILY</strong><span>New drops</span></div></div>
+  </section>
+
+  <div class="content-grid">
+    <section>
+      <div class="section-heading"><h2>Latest Drop</h2><a class="text-link" href="#guides">View all →</a></div>
+      <a class="drop-card" href="#guides">
+        <div class="drop-art"><img src="files/latest-drop.jpg" alt="3D Lock Animation" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="drop-copy">
+          <h3>3D Lock Animation Guide</h3>
+          <p>How I built a pin-tumbler lock animation with Claude + Blender code. Full prompts inside.</p>
+          <span class="tag">PDF Guide</span>
+        </div>
+      </a>
+    </section>
+    <section id="guides">
+      <div class="section-heading"><h2>More Guides</h2></div>
+      <div class="guide-list">
+        <button class="guide" type="button" data-guide="Lock Animation"><span class="guide-icon">▤</span><span class="guide-name">Lock Animation</span><span class="guide-arrow">›</span></button>
+        <button class="guide" type="button" data-guide="Helicopter Animation"><span class="guide-icon">▤</span><span class="guide-name">Helicopter Animation</span><span class="guide-arrow">›</span></button>
+        <div class="guide disabled" aria-disabled="true"><span class="guide-icon">◷</span><span class="guide-name">Coming Soon</span><span class="guide-arrow">›</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="about">
+    <h2>About the Creator</h2>
+    <div class="about-row">
+      <div class="avatar about-avatar" id="aboutAvatar"><img src="files/twitter-avatar.jpg" alt="Mustafa Talks"></div>
+      <div class="about-copy">
+        <strong>Mustafa Talks <span class="verified">●</span></strong>
+        <p>AI Creator | Tech Enthusiast | Content Creator</p>
+        <p>Follow for more AI tips, tools, workflows, and resources.</p>
+      </div>
+      <a class="pill-link about-follow" href="https://x.com/themustafatalks" target="_blank" rel="noopener">Follow on X</a>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Do I need an account?<span class="faq-plus">+</span></button><div class="faq-answer">No. Mustafa's Playbook is designed to be accessed without creating an account or registering.</div></div>
+      <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Are cookies used?<span class="faq-plus">+</span></button><div class="faq-answer">This standalone demo does not set cookies or require a login. Your browser may still have its own standard storage and privacy settings.</div></div>
+      <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Why should I follow Mustafa Talks?<span class="faq-plus">+</span></button><div class="faq-answer">Following helps you keep up with new AI resources, practical workflows, and free guides shared by Mustafa Talks.</div></div>
+      <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">How do I unlock a resource?<span class="faq-plus">+</span></button><div class="faq-answer">Copy the X post link, paste it into the box, and submit it. When a resource is available, the connected backend can show its unlock and download flow.</div></div>
+      <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Are the guides free?<span class="faq-plus">+</span></button><div class="faq-answer">Yes. Resources marked as free can be downloaded without payment.</div></div>
+    </div>
+  </section>
 </main>
-<section style="max-width:1180px;margin:0 auto;padding:0 22px 54px">
-<div class="panel">
-<h2 style="font-size:30px;margin-bottom:8px">Mustafa's Playbook</h2>
-<p style="color:#9AA3AF;line-height:1.6;margin-bottom:26px">Every guide and prompt pack from my X posts, in one place. Find the post, paste its link above, follow, and download. New drops are added with every post.</p>
-<div class="drops">
-<div class="drop"><span class="tag">PDF GUIDE</span><h4>3D Lock Animation</h4><p>How I built a pin-tumbler lock animation with Claude + Blender code. Full setup and topic prompts inside.</p></div>
-<div class="drop"><span class="tag">PDF GUIDE</span><h4>3D Helicopter Animation</h4><p>Chair and ceiling fan turn into a helicopter, built with code. Complete prompt pack included.</p></div>
-<div class="drop"><span class="tag">COMING SOON</span><h4>New Drop Every Post</h4><p>Every new X post adds a new guide here. Follow @themustafatalks so you never miss one.</p></div>
-</div>
-<div class="drop" style="margin-top:16px"><span class="tag">MASTER PROMPT</span><h4>Our Prompt Format</h4><p>INPUTS, RULES, 5 PHASES, STOP approval gates. The same format behind every Mustafa Talks guide. Unlock any post above to get the full prompt pack.</p></div><div class="about"><img src="files/mustafa.png" alt="Mustafa"><div><h4 style="font-size:20px;margin-bottom:6px">Assalam-o-Alaikum, I am Mustafa</h4><p style="color:#9AA3AF;line-height:1.6">AI content creator from Pakistan. I build viral AI and 3D videos with code and prompts, and I give the full guide free. No courses, no paywalls.</p></div></div>
-<h3 style="font-size:22px;margin:28px 0 14px">FAQs</h3>
-<details style="border-top:1px solid #2F333A;padding:16px 0"><summary style="font-weight:700;cursor:pointer">How do I get a guide?</summary><p style="color:#9AA3AF;line-height:1.6;margin-top:8px">Open my X post, tap Share, then Copy link. Paste the link above, follow @themustafatalks, and the download unlocks.</p></details>
-<details style="border-top:1px solid #2F333A;padding:16px 0"><summary style="font-weight:700;cursor:pointer">Is it really free?</summary><p style="color:#9AA3AF;line-height:1.6;margin-top:8px">Yes. Guides and prompts here are free for followers. No payment, no signup.</p></details>
-<details style="border-top:1px solid #2F333A;padding:16px 0"><summary style="font-weight:700;cursor:pointer">The link is not working. What now?</summary><p style="color:#9AA3AF;line-height:1.6;margin-top:8px">Make sure you copied the full post link from x.com or twitter.com. If a post has no guide yet, follow me on X for the next drop.</p></details>
-<details style="border-top:1px solid #2F333A;padding:16px 0"><summary style="font-weight:700;cursor:pointer">Do I need an account?</summary><p style="color:#9AA3AF;line-height:1.6;margin-top:8px">No accounts and no cookies. Your browser only remembers which resources you unlocked.</p></details>
-</div>
-</section>
+
 <footer>
-<div>
-<div class="fb">Mustafa's Playbook</div>
-<p>Free AI resources from my posts on X. <a href="https://x.com/themustafatalks" target="_blank" rel="noopener">@themustafatalks</a></p>
-</div>
-<p>No accounts and no cookies. Your browser remembers which resources you've unlocked, and nothing else.</p>
+  <div class="container footer-inner">
+    <div class="footer-brand"><span class="footer-x">𝕏</span> Mustafa's Playbook <span style="color:var(--muted);font-weight:400">· Free AI guides &amp; prompts</span></div>
+    <div>Made with care · <a class="text-link" href="https://x.com/themustafatalks" target="_blank" rel="noopener">Follow @themustafatalks</a></div>
+  </div>
 </footer>
-<noscript><p style="padding:24px;max-width:560px">Mustafa's Playbook needs JavaScript to look up posts. You can still follow <a href="https://x.com/themustafatalks">@themustafatalks on X</a> for new resources.</p></noscript>
+
 <script>
-let resources=[];
-const $=id=>document.getElementById(id);
-function setStep(n){[1,2,3].forEach(i=>$('s'+i).classList.toggle('active',i===n))}
-function extractId(url){const m=String(url).trim().match(/(?:x\.com|twitter\.com)\/[^\/\s]+\/status\/(\d+)/i);return m?m[1]:null}
-function unlocked(){try{return JSON.parse(localStorage.getItem('mt-unlocked')||'[]')}catch(e){return[]}}
-function markUnlocked(id){const u=unlocked();if(!u.includes(id)){u.push(id);localStorage.setItem('mt-unlocked',JSON.stringify(u))}}
-function showResult(r){
-  $('error').style.display='none';$('followGate').style.display='none';setStep(3);
-  const box=$('result');box.style.display='block';
-  box.innerHTML='<span class="tag">🎉 CONGRATULATIONS - UNLOCKED</span><h3>'+r.title+'</h3><p>'+r.description+'</p><a class="dl" href="'+r.file+'" download>Download your guide</a><p style="margin-top:16px">Enjoying the free guides? <a href="https://x.com/themustafatalks" target="_blank" rel="noopener" style="color:#EDEFF3;font-weight:700">Follow @themustafatalks</a> for the next drop.</p>';
-  renderUnlocked();
-  box.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-function renderUnlocked(){
-  const u=unlocked();const items=resources.filter(r=>u.includes(r.postId));
-  const seen=new Set();const uniq=items.filter(r=>!seen.has(r.file)&&seen.add(r.file));
-  $('unlockedList').innerHTML=uniq.length?'<label>YOUR UNLOCKED RESOURCES</label>'+uniq.map(r=>'<p style="margin:8px 0"><a href="'+r.file+'" download style="color:#EDEFF3;font-weight:600">'+r.title+' ↓</a></p>').join(''):'';
-}
-function showFollowGate(r){
-  $('error').style.display='none';$('result').style.display='none';setStep(2);
-  const box=$('followGate');box.style.display='block';
-  box.innerHTML='<span class="tag">STEP 02 - FOLLOW TO UNLOCK</span><div class="lockico">🔒</div><h3 style="text-align:center">One small step first</h3><p style="text-align:center">Follow @themustafatalks on X, then come back. Your download unlocks automatically.</p><div style="display:flex;flex-direction:column;gap:10px"><a class="dl" id="followLink" style="text-align:center" href="https://x.com/themustafatalks" target="_blank" rel="noopener">Follow on X</a><div id="checkArea" style="display:none;text-align:center"><div class="spin"></div><p id="checkText">Checking follow...</p><div class="bar"><i id="checkBar"></i></div><p id="checkTime" style="color:#9AA3AF"></p></div></div>';
-  box.scrollIntoView({behavior:'smooth',block:'nearest'});
-  $('followLink').addEventListener('click',()=>{
-    $('checkArea').style.display='block';
-    let left=6;const total=6;
-    $('checkTime').textContent=left+' seconds left';
-    const iv=setInterval(()=>{left-=0.25;$('checkBar').style.width=((total-left)/total*100)+'%';
-      $('checkTime').textContent=Math.max(0,Math.ceil(left))+' seconds left';
-      if(left<=0){clearInterval(iv);$('checkText').textContent='You have been followed ✓';localStorage.setItem('mt-followed','1');markUnlocked(r.postId);setTimeout(()=>showResult(r),700);}
-    },250);
-  },{once:true});
-}
-function showError(msg){$('result').style.display='none';$('followGate').style.display='none';setStep(1);const e=$('error');e.textContent=msg;e.style.display='block'}
-async function load(){
-  try{resources=await (await fetch('resources.json')).json()}catch(e){resources=[]}
-  if(resources.length){
-    const r=resources[0];
-    $('latest').innerHTML='<div class="imgwrap"><span class="badge">LATEST DROP</span><img src="files/latest-drop.jpg" alt=""></div><div><h3>The Lock Animation Playbook — <em>Create animations with AI and code.</em></h3><p>Paste its X post link to open it.</p></div>';
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const input = $('postUrl');
+  const unlockBtn = $('unlockBtn');
+  const pasteBtn = $('pasteBtn');
+  const panels = ['processingState','followState','successState','errorState'];
+  let timer = null;
+  let currentGuide = '3D Lock Animation Guide';
+  let resources=[]; let currentResource=null;
+  const GUIDE_MAP={'Lock Animation':{title:'3D Lock Animation Guide',file:'files/lock-animation-guide.pdf',thumb:'files/latest-drop.jpg',category:'PDF Guide'},
+   'Helicopter Animation':{title:'3D Helicopter Animation Guide',file:'files/helicopter-animation-guide.pdf',thumb:'files/helicopter-thumb.jpg',category:'PDF Guide'},
+   'Master Prompt Format':{title:'Master Prompt Format',file:'files/master-prompt.txt',thumb:'files/latest-drop.jpg',category:'Prompt'}};
+  fetch('resources.json').then(r=>r.json()).then(d=>resources=d).catch(()=>resources=[]);
+  function setPreview(r){ if(!r) return; currentResource=r; currentGuide=r.title;
+    document.querySelectorAll('.pp-img').forEach(i=>i.src=r.thumb||'files/latest-drop.jpg');
+    document.querySelectorAll('.pp-title').forEach(e=>e.textContent=r.title);
+    document.querySelectorAll('.pp-desc').forEach(e=>e.textContent=(r.category||'PDF Guide')+' · Free · @themustafatalks');
+    $('downloadBtn').href=r.file; }
+
+
+  function validXUrl(value) {
+    try {
+      const u = new URL(value);
+      const host = u.hostname.toLowerCase().replace(/^www\./,'');
+      return ['x.com','twitter.com','mobile.twitter.com'].includes(host) &&
+        /^\/[^/]+\/status\/\d+/.test(u.pathname);
+    } catch { return false; }
   }
-  const u=unlocked();const last=resources.find(r=>u.includes(r.postId));
-  renderUnlocked();
-}
-$('link').addEventListener('input',()=>setStep($('link').value.trim()?2:1));
-$('pasteBtn').addEventListener('click',async()=>{
-  try{$('link').value=await navigator.clipboard.readText();setStep(2);$('link').focus()}
-  catch(e){showError('Paste did not work in this browser. Long-press the box and tap Paste.')}
-});
-$('goBtn').addEventListener('click',()=>{
-  const id=extractId($('link').value);
-  if(!id){showError('That does not look like an X post link. Open the post, tap Share, then Copy link, and paste it here.');return}
-  let r=resources.find(x=>x.postId===id); if(!r && /themustafatalks\/status\//i.test($('link').value)) r=resources[0];
-  if(!r){showError('No resources found for that post yet. Check the link, or follow @themustafatalks for the latest drops.');return}
-  $('error').style.display='none';const fg=$('followGate');fg.style.display='block';fg.innerHTML='<div class="spin"></div><p style="text-align:center">Processing... fetching your post</p>';fg.scrollIntoView({behavior:'smooth',block:'nearest'});
-  setTimeout(()=>{fg.innerHTML='<p style="text-align:center;font-size:20px">✓ Fetch done</p>';setTimeout(()=>{if(localStorage.getItem('mt-followed')==='1'){markUnlocked(id);showResult(r)}else{showFollowGate(r)}},700)},1500)
-});
-$('link').addEventListener('keydown',e=>{if(e.key==='Enter')$('goBtn').click()});
-load();
+  function hideStates() {
+    panels.forEach(id => $(id).classList.remove('show'));
+  }
+  function showState(id) {
+    hideStates();
+    $(id).classList.add('show');
+    $(id).scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function setStep(active) {
+    [1,2,3].forEach(n => $('step'+n).classList.toggle('active', n <= active));
+  }
+  function reset() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    hideStates();
+    $('unlockWrap').classList.remove('hidden');
+    $('helper').classList.remove('hidden');
+    $('inputNotice').textContent = '';
+    input.value = '';
+    unlockBtn.disabled = false;
+    unlockBtn.innerHTML = 'Unlock <span aria-hidden="true">→</span>';
+    $('progressFill').style.width = '0%';
+    setStep(1);
+  }
+  function showError(message) {
+    $('inputNotice').textContent = message || '';
+    $('unlockWrap').classList.add('hidden');
+    $('helper').classList.add('hidden');
+    setStep(1);
+    showState('errorState');
+  }
+  function beginProcessing() {
+    if (!validXUrl(input.value.trim())) {
+      $('inputNotice').textContent = 'Please enter a valid X post URL, such as https://x.com/username/status/123456';
+      input.focus();
+      return;
+    }
+    $('inputNotice').textContent = '';
+    const m=input.value.trim().match(/status\/(\d+)/); const id=m?m[1]:null;
+    let r=resources.find(x=>x.postId===id);
+    if(!r && /themustafatalks\/status\//i.test(input.value)) r=resources[0]||GUIDE_MAP['Lock Animation'];
+    if(!r){ showError(''); return; }
+    setPreview(r);
+    unlockBtn.disabled = true;
+    unlockBtn.textContent = 'Processing...';
+    $('unlockWrap').classList.add('hidden');
+    $('helper').classList.add('hidden');
+    setStep(1);
+    showState('processingState');
+
+    // FRONTEND DEMO:
+    // Replace this timeout with fetch('/api/unlock', {method:'POST', ...})
+    // and handle the real server response. Never trust a client-only timer
+    // as proof that someone followed an X account.
+    setTimeout(() => {
+      $('processingStatus').textContent = '✓ Fetch done';
+      setStep(2);
+      showState('followState');
+      startDemoCountdown();
+    }, 1400);
+  }
+  function startDemoCountdown() {
+    let seconds = 6;
+    $('countdown').textContent = `Checking follow... · ${seconds} seconds left`;
+    $('progressFill').style.width = '0%';
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => {
+      seconds--;
+      $('countdown').textContent = seconds > 0
+        ? `Checking follow... · ${seconds} seconds left`
+        : 'Demo check complete';
+      $('progressFill').style.width = `${((6-seconds)/6)*100}%`;
+      if (seconds <= 0) {
+        clearInterval(timer); timer = null;
+        $('countdown').textContent='You have been followed ✓';
+        localStorage.setItem('mt-followed','1');
+        setTimeout(showSuccess,700);
+      }
+    },1000);
+  }
+  function showSuccess() {
+    if (timer) clearInterval(timer);
+    setStep(3);
+    $('successTitle').textContent = currentGuide;
+    showState('successState');
+  }
+  async function pasteLink() {
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('Clipboard unavailable');
+      const text = await navigator.clipboard.readText();
+      if (text) { input.value = text.trim(); $('inputNotice').textContent = ''; }
+      else $('inputNotice').textContent = 'Clipboard is empty.';
+    } catch {
+      $('inputNotice').textContent = 'Clipboard access is unavailable. Paste the link manually.';
+      input.focus();
+    }
+  }
+
+  unlockBtn.addEventListener('click', beginProcessing);
+  pasteBtn.addEventListener('click', pasteLink);
+  input.addEventListener('input', () => $('inputNotice').textContent = '');
+  document.querySelectorAll('.resetBtn').forEach(btn => btn.addEventListener('click', reset));
+  document.querySelectorAll('[data-guide]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setPreview(GUIDE_MAP[btn.dataset.guide]);
+      input.value = 'https://x.com/themustafatalks/status/2134205430914048094';
+      $('unlockWrap').classList.remove('hidden');
+      $('helper').classList.remove('hidden');
+      input.scrollIntoView({behavior:'smooth',block:'center'});
+      $('inputNotice').textContent = `Selected: ${currentGuide}. Paste the actual post link to continue.`;
+    });
+  });
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.faq-question').setAttribute('aria-expanded','false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // Optional creator photo: set window.MUSTAFA_AVATAR_URL before this script
+  // or replace the M placeholders in the HTML with your own image.
+  if (window.MUSTAFA_AVATAR_URL) {
+    ['headerAvatar','aboutAvatar'].forEach(id => {
+      const img = document.createElement('img');
+      img.src = window.MUSTAFA_AVATAR_URL;
+      img.alt = 'Mustafa Talks';
+      $(id).textContent = '';
+      $(id).appendChild(img);
+    });
+  }
+})();
 </script>
 </body>
 </html>

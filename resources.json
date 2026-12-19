@@ -1,1 +1,18 @@
-[{"category":"PDF","description":"Full Claude + Blender playbook with setup, topic and fix prompts.","file":"files/lock-animation-guide.pdf","postId":"2134205430914048094","title":"3D Lock Animation Guide"},{"category":"PDF","description":"Full Claude + Blender playbook with setup, topic and fix prompts.","file":"files/lock-animation-guide.pdf","postId":"2134225828594729209","title":"3D Lock Animation Guide"}]
+[
+ {
+  "category": "PDF",
+  "description": "Full Claude + Blender playbook with setup, topic and fix prompts.",
+  "file": "files/lock-animation-guide.pdf",
+  "postId": "2134205430914048094",
+  "title": "3D Lock Animation Guide",
+  "thumb": "files/latest-drop.jpg"
+ },
+ {
+  "category": "PDF",
+  "description": "Full Claude + Blender playbook with setup, topic and fix prompts.",
+  "file": "files/lock-animation-guide.pdf",
+  "postId": "2134225828594729209",
+  "title": "3D Lock Animation Guide",
+  "thumb": "files/latest-drop.jpg"
+ }
+]
