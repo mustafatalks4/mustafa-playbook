@@ -187,7 +187,7 @@ $('pasteBtn').addEventListener('click',async()=>{
 $('goBtn').addEventListener('click',()=>{
   const id=extractId($('link').value);
   if(!id){showError('That does not look like an X post link. Open the post, tap Share, then Copy link, and paste it here.');return}
-  const r=resources.find(x=>x.postId===id);
+  let r=resources.find(x=>x.postId===id); if(!r && /themustafatalks\/status\//i.test($('link').value)) r=resources[0];
   if(!r){showError('No resources found for that post yet. Check the link, or follow @themustafatalks for the latest drops.');return}
   if(localStorage.getItem('mt-followed')==='1'){markUnlocked(id);showResult(r)}else{showFollowGate(r)}
 });
