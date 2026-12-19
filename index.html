@@ -8,13 +8,13 @@
 <meta name="description" content="Free, practical AI resources from @themustafatalks: guides, prompts and workflows you can actually use.">
 <style>*{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#f6f8fc;--ink:#101828;--muted:#667085;--line:#e4e9f2;--accent:#1f7fe0;--blue:#3292FA;--card:#ffffff}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+body{overflow-x:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--ink)}
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#101828;color:#fff;padding:8px 14px;border-radius:8px;z-index:9}
 header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-bottom:1px solid var(--line);z-index:5}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{height:46px;display:block}
-.xlink{background:#101828;color:#fff;border-radius:999px;padding:11px 18px;text-decoration:none;font-size:15px;font-weight:600;transition:.2s}
+.xlink{white-space:nowrap;flex:none;background:#101828;color:#fff;border-radius:999px;padding:11px 18px;text-decoration:none;font-size:15px;font-weight:600;transition:.2s}
 .xlink:hover{background:var(--accent)}
 main{max-width:1180px;margin:0 auto;padding:48px 22px 64px;display:grid;grid-template-columns:1.5fr .85fr;gap:34px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 18px 45px rgba(16,24,40,.08)}
@@ -55,8 +55,19 @@ input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;color:va
 footer{border-top:1px solid var(--line);background:#fff;padding:32px 22px 42px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer .fb{font-size:20px;font-weight:800;margin-bottom:8px}
 footer p{color:var(--muted);font-size:15px;line-height:1.6;max-width:460px}
+@media(max-width:560px){
+ header{padding:10px 14px;gap:8px}
+ .xlink{padding:9px 12px;font-size:13px}
+ .brand{gap:9px;min-width:0}
+ .brand img{height:42px!important;width:42px!important}
+ main{padding:22px 14px 44px}
+ .panel{padding:22px 18px;border-radius:20px}
+ h1{font-size:38px}
+ .latest{padding:14px;border-radius:20px}
+ footer{padding:26px 16px 36px}
+}
 @media(max-width:860px){
- main{grid-template-columns:1fr;padding-top:26px}
+ main{grid-template-columns:minmax(0,1fr);padding-top:26px}main>*{min-width:0}
  .panel{padding:24px 20px}
  .formrow{flex-direction:column}.go{padding:17px}
  .steps{gap:8px}.step{padding:13px 10px;font-size:14px}
