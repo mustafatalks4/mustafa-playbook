@@ -171,6 +171,15 @@ footer{border-top:1px solid var(--border);padding:20px 0;color:var(--muted);font
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+:root{color-scheme:dark;--input-bg:#0D0F12;--header-bg:rgba(0,0,0,.94);--secondary-bg:#24282D}
+[data-theme="light"]{color-scheme:light;--bg:#FFFFFF;--card:#F7F9FA;--card-hover:#EFF3F4;--border:#EFF3F4;--text:#0F1419;--muted:#536471;--input-bg:#FFFFFF;--header-bg:rgba(255,255,255,.94);--secondary-bg:#EFF3F4}
+body{background:var(--bg);color:var(--text);transition:background .25s,color .25s}
+.site-header{background:var(--header-bg)}
+.theme-toggle{width:42px;height:42px;flex-shrink:0;border:1px solid var(--border);border-radius:50%;background:var(--card);color:var(--text);font-size:19px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.theme-toggle:hover{background:var(--card-hover);transform:rotate(15deg)}
+[data-theme="light"] .unlock-wrap:after{background:var(--card)}
+[data-theme='light'] .field-row,[data-theme='light'] input{background:#fff!important;color:#0F1419!important}[data-theme='light'] .badge,[data-theme='light'] .hero-badge{background:#EFF3F4!important;color:#0F1419!important}
 </style>
 </head>
 <body>
@@ -183,7 +192,7 @@ footer{border-top:1px solid var(--border);padding:20px 0;color:var(--muted);font
         <div class="brand-sub">Free AI guides &amp; prompts</div>
       </div>
     </a>
-    <a class="pill-link" href="https://x.com/themustafatalks" target="_blank" rel="noopener">𝕏&nbsp; @themustafatalks</a>
+    <div style="display:flex;gap:10px;align-items:center"><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch theme">☀</button><a class="pill-link" href="https://x.com/themustafatalks" target="_blank" rel="noopener">𝕏&nbsp; @themustafatalks</a></div>
   </div>
 </header>
 
@@ -486,6 +495,11 @@ footer{border-top:1px solid var(--border);padding:20px 0;color:var(--muted);font
     });
   }
 })();
+
+const themeToggle=document.getElementById("themeToggle");
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);themeToggle.textContent=t==="dark"?"☀":"☾";localStorage.setItem("mustafa-theme",t)}
+setTheme(localStorage.getItem("mustafa-theme")||(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
+themeToggle.addEventListener("click",()=>{setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")});
 </script>
 </body>
 </html>
