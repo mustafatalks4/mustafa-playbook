@@ -230,7 +230,7 @@ footer{border-top:1px solid var(--border);padding:20px 0;color:var(--muted);font
     <p>Follow Mustafa Talks on X to unlock this resource.</p>
     <a class="btn btn-primary" href="https://x.com/themustafatalks" target="_blank" rel="noopener" id="followLink">𝕏 &nbsp; Follow on X</a>
     <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="countdown" id="countdown">Checking follow... · 6 seconds left</div>
+    <div class="countdown" id="countdown">Tap Follow on X to continue</div>
     
     
   </section>
@@ -281,7 +281,8 @@ footer{border-top:1px solid var(--border);padding:20px 0;color:var(--muted);font
     </section>
   </div>
 
-  <section class="about">
+  <section id="unlockedSection" style="display:none"><h2>Your Unlocked Resources</h2><div id="unlockedItems"></div></section>
+<section class="about">
     <h2>About the Creator</h2>
     <div class="about-row">
       <div class="avatar about-avatar" id="aboutAvatar"><img src="files/twitter-avatar.jpg" alt="Mustafa Talks"></div>
@@ -400,7 +401,7 @@ footer{border-top:1px solid var(--border);padding:20px 0;color:var(--muted);font
       $('processingStatus').textContent = '✓ Fetch done';
       setStep(2);
       showState('followState');
-      startDemoCountdown();
+      $('countdown').textContent='Tap Follow on X to continue'; $('progressFill').style.width='0%';
     }, 1400);
   }
   function startDemoCountdown() {
@@ -422,12 +423,16 @@ footer{border-top:1px solid var(--border);padding:20px 0;color:var(--muted);font
       }
     },1000);
   }
+  $('followLink').addEventListener('click',()=>{ if(!timer) startDemoCountdown(); });
   function showSuccess() {
     if (timer) clearInterval(timer);
     setStep(3);
     $('successTitle').textContent = currentGuide;
+    try{const u=JSON.parse(localStorage.getItem('mt-unlocked-list')||'[]');if(currentResource&&!u.find(x=>x.file===currentResource.file)){u.push({title:currentResource.title,file:currentResource.file,thumb:currentResource.thumb||'files/latest-drop.jpg'});localStorage.setItem('mt-unlocked-list',JSON.stringify(u))}renderUnlocked()}catch(e){}
     showState('successState');
   }
+  function renderUnlocked(){try{const u=JSON.parse(localStorage.getItem('mt-unlocked-list')||'[]');const sec=$('unlockedSection');if(!sec)return;if(!u.length){sec.style.display='none';return}sec.style.display='block';$('unlockedItems').innerHTML=u.map(x=>'<a class="guide-row" href="'+x.file+'" download><img src="'+x.thumb+'" style="width:44px;height:44px;object-fit:cover;border-radius:10px"><span>'+x.title+'</span><span>↓</span></a>').join('')}catch(e){}}
+  renderUnlocked();
   async function pasteLink() {
     try {
       if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('Clipboard unavailable');
