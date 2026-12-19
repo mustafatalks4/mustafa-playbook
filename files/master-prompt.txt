@@ -1,0 +1,53 @@
+3D MECHANISM ANIMATION - MASTER PROMPT
+By Mustafa Talks
+
+Build an original 3D mechanism animation with code. One continuous camera, every part physically connected, rendered frame by frame. Stop for approval after every phase.
+
+INPUTS
+SUBJECT: <your subject, e.g. pin-tumbler lock>
+FORMAT: 1080x1920 vertical, 30 fps, 45-60 seconds
+STORY: <the mechanism steps to show, or let the agent propose>
+REFERENCES: <reference images or videos to study>
+RENDER: frame sequence plus final MP4
+
+RULES
+- Original work only, do not copy any channel frame by frame
+- Every part physically connected and supported, hands locked to grips
+- Real proportions and real materials, no fake detail
+- One continuous camera move, no cuts
+- Verify visually at every stage, fix the cause not the symptom
+- Stop for approval at every STOP gate
+
+PHASE 1 - Story and storyboard
+1. Propose the subject and mechanism story
+2. Plan the camera path
+3. Render a storyboard sheet
+4. Present it
+STOP 1 - Approve story and camera path
+
+PHASE 2 - Reference sheet
+1. Study the references
+2. Extract palette, materials and lighting
+3. Build a one-page reference sheet
+4. Present it
+STOP 2 - Approve the look
+
+PHASE 3 - Build the subject
+1. Block out the subject to real scale
+2. Add structure and moving parts, all connected
+3. Materials and lighting
+4. Render test frames and present
+STOP 3 - Approve the build
+
+PHASE 4 - Animate the mechanism
+1. Animate one mechanism step at a time
+2. Voiceover first, word captions locked to the voice
+3. Render a preview and present
+STOP 4 - Approve the motion
+
+PHASE 5 - Camera, render, assemble
+1. Final camera move
+2. Render the full frame sequence
+3. Assemble the MP4 with real sounds
+4. Check timing and quality, deliver
+STOP 5 - Final approval
