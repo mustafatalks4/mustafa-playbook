@@ -1,0 +1,27 @@
+NEO-STYLE ANIME FIGHT - FULL PROMPT GUIDE
+By Mustafa Talks
+
+TOOL: OmniFlows (omniflows.tech) - Bulk Image to Video
+MODEL: Kling 4.0 Flash, 10 seconds, Landscape 16:9
+COST: 12 credits per scene x 3 scenes = 36 credits total
+About $0.36 for this 30 second clip
+
+STEP 1 - CHARACTER FRAME
+Generate image first: anime hero black coat sunglasses alone in empty brick courtyard, lots empty space, only 2 agents approaching from front far, no crowd.
+
+STEP 2 - SCENE 1 (10s)
+Upload frame. Prompt: hero stands empty courtyard, 2 agents approach front, fight starts kicks, empty space no crowd no papers, slicked hair oval shades.
+
+STEP 3 - SCENE 2 (10s)
+Extract last frame of scene 1, upload it. Prompt: defeated agent on ground, hero turns, second agent attacks side, hero blocks, counter, wall crack, hook ending agent pulls pole. Empty space no crowd no respawn.
+
+STEP 4 - SCENE 3 FINAL (10s)
+Extract last frame of scene 2, upload it. Prompt: agent spins pole attacks, hero dodges, camera hero face slight smile, hero one fast move, agent falls, hero dusts coat walks away empty courtyard end.
+
+STEP 5 - JOIN
+Join 3 scenes in any editor. Total 30 seconds.
+
+RULES
+- Empty space, no crowd, agents only from front
+- Last frame chaining for story continuity
+- No papers, no respawn, proper story
