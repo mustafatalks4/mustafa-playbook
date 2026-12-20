@@ -1,5 +1,13 @@
 [
  {
+  "category": "Prompt",
+  "description": "Full Kling 4.0 prompt guide, OmniFlows steps, cost $0.36.",
+  "file": "files/neo-fight-prompt-guide.txt",
+  "postId": "2134677426257252628",
+  "title": "Anime Fight Prompt Guide",
+  "thumb": "files/neo-fight-thumb.jpg"
+ },
+ {
   "category": "PDF",
   "description": "Full Claude + Blender playbook with setup, topic and fix prompts.",
   "file": "files/helicopter-animation-guide.pdf",
