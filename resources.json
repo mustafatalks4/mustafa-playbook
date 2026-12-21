@@ -10,7 +10,7 @@
  {
   "category": "PDF",
   "description": "Full Kling 4.0 prompt guide, OmniFlows steps, cost $0.36.",
-  "file": "files/neo-fight-prompt-guide.pdf",
+  "file": "files/neo-fight.html",
   "postId": "2134677426257252628",
   "title": "Anime Fight Prompt Guide",
   "thumb": "files/neo-fight-thumb.jpg"
@@ -18,7 +18,7 @@
  {
   "category": "PDF",
   "description": "Full Claude + Blender playbook with setup, topic and fix prompts.",
-  "file": "files/helicopter-animation-guide.pdf",
+  "file": "files/helicopter-animation.html",
   "postId": "2134302752289300525",
   "title": "3D Helicopter Animation Guide",
   "thumb": "files/helicopter-thumb.jpg"
@@ -26,7 +26,7 @@
  {
   "category": "PDF",
   "description": "Full Claude + Blender playbook with setup, topic and fix prompts.",
-  "file": "files/lock-animation-guide.pdf",
+  "file": "files/lock-animation.html",
   "postId": "2134205430914048094",
   "title": "3D Lock Animation Guide",
   "thumb": "files/latest-drop.jpg"
@@ -34,7 +34,7 @@
  {
   "category": "PDF",
   "description": "Full Claude + Blender playbook with setup, topic and fix prompts.",
-  "file": "files/lock-animation-guide.pdf",
+  "file": "files/lock-animation.html",
   "postId": "2134225828594729209",
   "title": "3D Lock Animation Guide",
   "thumb": "files/latest-drop.jpg"
