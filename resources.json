@@ -1,5 +1,12 @@
 [
  {
+  "category": "Guide",
+  "description": "Open Skydive Free guide.",
+  "file": "files/open-skydive-guide.txt",
+  "postId": "2134848216126374358",
+  "title": "Open Skydive Free"
+ },
+ {
   "category": "PDF",
   "description": "Full Kling 4.0 prompt guide, OmniFlows steps, cost $0.36.",
   "file": "files/neo-fight-prompt-guide.pdf",
