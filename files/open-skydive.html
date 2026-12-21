@@ -1,1 +1,52 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Skydive Free - Mustafa Talks</title></head><body style="background:#000;color:#fff;font-family:Arial;margin:0;padding:22px"><div style="max-width:720px;margin:auto"><b>Mustafa's Playbook</b><h1>Open Skydive</h1><div style="color:#3292FA;font-style:italic;font-size:22px">Free open-source agent.</div><p style="color:#ccc;line-height:1.6">Say it, your Mac does it. Official GitHub repo, what is inside, and how to install it.</p><img src="https://github.com/Anil-matcha/open-skydive/raw/refs/heads/main/assets/openskydive-cover.png" style="width:100%;border-radius:16px"><p><a href="https://github.com/Anil-matcha/open-skydive" style="display:block;background:#3292FA;color:#fff;padding:14px;border-radius:999px;text-decoration:none;font-weight:bold;text-align:center">Get it now</a></p><h2>What's inside</h2><p>README.md - install guide<br>Source code - full project<br>LICENSE - MIT</p><h2>How to use it</h2><p>1. Open the GitHub repo<br>2. Follow install steps in README<br>3. Run it and give voice commands</p><div style="background:#111;border:1px solid #222;border-radius:22px;padding:24px"><p>Mustafa - @themustafatalks</p><h2>More free resources are on the way.</h2><p style="color:#ccc">I share free AI tools, prompts and workflows on X. Follow me for the next drop.</p><a href="https://x.com/themustafatalks" style="display:block;background:#3292FA;color:#fff;padding:14px;border-radius:999px;text-decoration:none;font-weight:bold;text-align:center">Follow @themustafatalks</a></div></div></body></html>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Skydive Free - Mustafa Talks</title>
+<script>
+try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mustafa-theme')||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))}catch(e){}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#000;--text:#fff;--muted:#ccc;--card:#111;--border:#222;--accent:#3292FA;--toggle-bg:#16181C;--toggle-border:#2F3336}
+html[data-theme="light"]{color-scheme:light;--bg:#fff;--text:#0F1419;--muted:#536471;--card:#F7F9FA;--border:#EFF3F4;--accent:#1D9BF0;--toggle-bg:#F7F9FA;--toggle-border:#EFF3F4}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;margin:0;padding:22px;transition:background .2s,color .2s}
+.wrap{max-width:720px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.theme-toggle{width:42px;height:42px;flex:none;border:1px solid var(--toggle-border);border-radius:50%;background:var(--toggle-bg);color:var(--text);font-size:19px;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.theme-toggle:hover{transform:rotate(15deg)}
+.tagline{color:var(--accent);font-style:italic;font-size:22px}
+.muted{color:var(--muted);line-height:1.6}
+img.cover{width:100%;border-radius:16px;display:block}
+a.btn{display:block;background:var(--accent);color:#fff;padding:14px;border-radius:999px;text-decoration:none;font-weight:bold;text-align:center}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px;transition:background .2s,border-color .2s}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><b>Mustafa's Playbook</b><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Switch day / night mode">☀</button></div>
+<h1>Open Skydive</h1>
+<div class="tagline">Free open-source agent.</div>
+<p class="muted">Say it, your Mac does it. Official GitHub repo, what is inside, and how to install it.</p>
+<img class="cover" src="https://github.com/Anil-matcha/open-skydive/raw/refs/heads/main/assets/openskydive-cover.png" alt="Open Skydive cover">
+<p><a class="btn" href="https://github.com/Anil-matcha/open-skydive">Get it now</a></p>
+<h2>What's inside</h2>
+<p>README.md - install guide<br>Source code - full project<br>LICENSE - MIT</p>
+<h2>How to use it</h2>
+<p>1. Open the GitHub repo<br>2. Follow install steps in README<br>3. Run it and give voice commands</p>
+<div class="card">
+<p>Mustafa - @themustafatalks</p>
+<h2>More free resources are on the way.</h2>
+<p class="muted">I share free AI tools, prompts and workflows on X. Follow me for the next drop.</p>
+<a class="btn" href="https://x.com/themustafatalks">Follow @themustafatalks</a>
+</div>
+</div>
+<script>
+var themeToggle=document.getElementById('themeToggle');
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);themeToggle.textContent=t==='dark'?'☀':'☾';themeToggle.setAttribute('aria-label',t==='dark'?'Switch to day mode':'Switch to night mode');try{localStorage.setItem('mustafa-theme',t)}catch(e){}}
+setTheme(document.documentElement.getAttribute('data-theme')==='light'?'light':'dark');
+themeToggle.addEventListener('click',function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')});
+</script>
+</body>
+</html>
