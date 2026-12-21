@@ -249,7 +249,7 @@ body{background:var(--bg);color:var(--text);transition:background .25s,color .25
     <div class="post-preview"><img class="pp-img" src="files/latest-drop.jpg" alt=""><div><div class="pp-tag">YOUR POST</div><h3 class="pp-title">3D Lock Animation Guide</h3><p class="pp-desc">PDF Guide · Free</p></div></div><div class="success-mark">✓</div>
     <h2>🎉 Congratulations — Unlocked</h2>
     <p id="successTitle">3D Lock Animation Guide</p>
-    <a class="btn btn-primary" id="downloadBtn" href="#" download>↓ &nbsp; Download your guide</a>
+    <a class="btn btn-primary" id="downloadBtn" href="#" target="_blank" rel="noopener noreferrer">↓ &nbsp; Download your guide</a>
     <div class="notice">Your free guide is ready.</div>
     <div class="state-actions"><button class="btn btn-outline resetBtn" type="button">Back to resource vault</button></div>
   </section>
@@ -440,7 +440,7 @@ body{background:var(--bg);color:var(--text);transition:background .25s,color .25
     try{const u=JSON.parse(localStorage.getItem('mt-unlocked-list')||'[]');if(currentResource&&!u.find(x=>x.file===currentResource.file)){u.push({title:currentResource.title,file:currentResource.file,thumb:currentResource.thumb||'files/latest-drop.jpg'});localStorage.setItem('mt-unlocked-list',JSON.stringify(u))}renderUnlocked()}catch(e){}
     showState('successState');
   }
-  function renderUnlocked(){try{const u=JSON.parse(localStorage.getItem('mt-unlocked-list')||'[]');const sec=$('unlockedSection');if(!sec)return;if(!u.length){sec.style.display='none';return}sec.style.display='block';$('unlockedItems').innerHTML=u.map(x=>'<a class="guide-row" href="'+x.file+'" download><img src="'+x.thumb+'" style="width:44px;height:44px;object-fit:cover;border-radius:10px"><span>'+x.title+'</span><span>↓</span></a>').join('')}catch(e){}}
+  function renderUnlocked(){try{const u=JSON.parse(localStorage.getItem('mt-unlocked-list')||'[]');const sec=$('unlockedSection');if(!sec)return;if(!u.length){sec.style.display='none';return}sec.style.display='block';$('unlockedItems').innerHTML=u.map(x=>'<a class="guide-row" href="'+x.file+'" target="_blank" rel="noopener noreferrer"><img src="'+x.thumb+'" style="width:44px;height:44px;object-fit:cover;border-radius:10px"><span>'+x.title+'</span><span>↓</span></a>').join('')}catch(e){}}
   renderUnlocked();
   async function pasteLink() {
     try {
